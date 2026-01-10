@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block title %}Contact{% endblock title %}
+
+{% block body %}
+{% load static %}
+<div class="container align-center mx-250 mb-4">
+    <img src="{% static 'nature1.jpg' %}" width = 1000 height = 500 class="d-block w-100 px-0" alt="...">
+</div>
+<div class="container mb-3">
+    <h1 class="text-center">Contact Us.</h1>
+    <form method="POST" action="/contact"> <!-- here the method is post which is included in views.py and action means which page will open after clicking on submit button. -->
+    {% csrf_token %}
+    <div class="mb-3">
+        <label for="name" class="form-label">Name</label>
+        <input type="text" class="form-control" id="name" name="name" placeholder="please enter your name here!">
+    </div>
+    <div class="mb-3">
+        <label for="email" class="form-label">Email address</label>
+        <input type="email" class="form-control" id="email" name="email" placeholder="name@example.com">
+    </div>
+    <div class="mb-3">
+        <label for="phone" class="form-label">Phone number</label>
+        <input type="phone" class="form-control" id="phone" name="phone">
+    </div>
+    <div class="mb-3">
+        <label for="desc" class="form-label">Give description</label>
+        <textarea class="form-control" id="desc" name="desc" rows="3"></textarea>
+    </div>
+    <button class="btn btn-primary" type="submit">Submit</button>
+    </form>
+</div>
+{% endblock body %}

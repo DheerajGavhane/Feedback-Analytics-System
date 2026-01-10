@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Feedback Form</title>
+    <link rel="stylesheet" href="{% static 'css/admin.css' %}">
+</head>
+<body>
+    <h1>Create Feedback Form</h1>
+    <form method="post" action="{% url 'create_feedback_form' %}">
+        {% csrf_token %}
+        <div>
+            <label for="title">Form Title:</label>
+            <input type="text" id="title" name="title" required>
+        </div>
+        <div>
+            <label for="description">Description:</label>
+            <textarea id="description" name="description" required></textarea>
+        </div>
+        <div>
+            <label for="questions">Questions (one per line):</label>
+            <textarea id="questions" name="questions" required></textarea>
+        </div>
+        <button type="submit">Create Form</button>
+    </form>
+</body>
+</html>
